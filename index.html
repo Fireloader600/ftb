@@ -1,354 +1,75 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fire工具箱 - 官方网站</title>
-    <style>
-        :root {
-            --primary-color: #FF4A00;
-            --primary-hover: #E64400;
-            --bg-color: #F8F9FA;
-            --text-color: #333333;
-            --card-bg: #FFFFFF;
-            --border-color: #E5E5E5;
-        }
+    <title>Fire工具箱</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="Mp.css">
+    <link rel="icon" href="logo.png">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        /* Header */
-        header {
-            background-color: var(--card-bg);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo img {
-            height: 36px;
-            width: auto;
-            max-width: 150px;
-            border-radius: 6px;
-            object-fit: contain;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--text-color);
-            margin-left: 20px;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--primary-color);
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 80px 20px;
-            background: linear-gradient(135deg, #FFF 0%, #FFF0E6 100%);
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            color: #222;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: #666;
-            margin-bottom: 40px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* Downloads Section */
-        .downloads {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            flex: 1;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2rem;
-            margin-bottom: 40px;
-            color: #222;
-        }
-
-        .version-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-            margin-bottom: 50px;
-        }
-
-        .version-card {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border-color);
-            transition: transform 0.3s, box-shadow 0.3s;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .version-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        .badge {
-            position: absolute;
-            top: 15px;
-            right: -35px;
-            color: #fff;
-            font-size: 0.8rem;
-            font-weight: bold;
-            padding: 5px 40px;
-            transform: rotate(45deg);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-
-        .badge-snapshot { background-color: #FFB020; }
-        .badge-beta { background-color: #10B981; }
-
-        .version-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            color: var(--primary-color);
-        }
-
-        .version-card .version-desc {
-            color: #666;
-            margin-bottom: 25px;
-            flex: 1;
-        }
-
-        .version-card .version-features {
-            margin-bottom: 20px;
-            padding-left: 20px;
-            color: #555;
-            font-size: 0.95rem;
-        }
-
-        .version-card .version-features li {
-            margin-bottom: 5px;
-        }
-
-        .btn-download {
-            display: inline-block;
-            width: 100%;
-            text-align: center;
-            background-color: var(--primary-color);
-            color: white;
-            text-decoration: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 1rem;
-            transition: background-color 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-download:hover {
-            background-color: var(--primary-hover);
-        }
-
-        .btn-download.secondary {
-            background-color: transparent;
-            color: var(--primary-color);
-            border: 2px solid var(--primary-color);
-        }
-
-        .btn-download.secondary:hover {
-            background-color: var(--primary-color);
-            color: white;
-        }
-
-        /* Backup Download Section */
-        .backup-section {
-            background-color: #E0F2FE;
-            border: 1px solid #BAE6FD;
-            border-radius: 12px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
-        }
-
-        .backup-section h3 {
-            color: #0369A1;
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .backup-section p {
-            color: #0C4A6E;
-            margin-bottom: 20px;
-        }
-
-        .pwd-code {
-            background-color: #fff;
-            padding: 4px 12px;
-            border-radius: 4px;
-            font-family: monospace;
-            font-weight: bold;
-            color: var(--primary-color);
-            border: 1px solid #BAE6FD;
-            font-size: 1.1em;
-            margin-left: 5px;
-            cursor: pointer;
-            user-select: all;
-        }
-
-        .btn-backup {
-            display: inline-block;
-            background-color: #0EA5E9;
-            color: white;
-            text-decoration: none;
-            padding: 12px 40px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 1rem;
-            transition: background-color 0.3s;
-        }
-
-        .btn-backup:hover {
-            background-color: #0284C7;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 30px;
-            background-color: #222;
-            color: #999;
-            font-size: 0.9rem;
-        }
-    </style>
 </head>
+
 <body>
-
-<header>
-    <div class="logo">
-        <img src="logo.png" alt="Fire工具箱 Logo">
-        Fire工具箱
-    </div>
-    <nav>
-        <a href="#downloads">下载中心</a>
-        <a href="#">帮助文档</a>
-    </nav>
-</header>
-
-<section class="hero">
-    <h1>打造你的专属工具集合</h1>
-    <p>Fire工具箱现已支持 Fire 语言编译器、Minecraft DevKit 启动器、高级加密盘（含密码恢复）、自定义弹窗编辑器、压缩包管理器等重磅功能。为你提供极致高效便捷的桌面体验。</p>
-    <a href="#downloads" class="btn-download" style="width: auto; padding: 12px 40px;">立即下载最新版</a>
-</section>
-
-<section id="downloads" class="downloads">
-    <h2 class="section-title">版本下载</h2>
-    <div class="version-grid">
-
-        <!-- Beta 1 (最新版) -->
-        <div class="version-card">
-            <div class="badge badge-beta">测试版</div>
-            <h3>v1.0-beta-1 (最新)</h3>
-            <p class="version-desc">全新重磅更新，引入了全新编程语言支持和强大的扩展工具链。</p>
-            <ul class="version-features">
-                <li>🔥 全新 Fire 语言（编译器/解释器）</li>
-                <li>⛏️ Minecraft DevKit 启动器集成</li>
-                <li>🔐 高级加密盘（预览/文件夹/密码找回）</li>
-                <li>💥 全新崩溃恢复界面与日志系统</li>
-                <li>🎨 UI优化与多语言支持升级</li>
-            </ul>
-            <a href="downloads/installer-1.0.0-beta-1.jar" class="btn-download" download>下载 Beta 1</a>
-        </div>
-
-        <!-- Snapshot 2 -->
-        <div class="version-card">
-            <div class="badge badge-snapshot">快照版</div>
-            <h3>v1.0-Snapshot-2</h3>
-            <p class="version-desc">引入多项基础工具的里程碑版本。</p>
-            <ul class="version-features">
-                <li>看图工具</li>
-                <li>自定义弹窗编辑器</li>
-                <li>压缩包管理器 (含 .fp 格式)</li>
-                <li>视频播放</li>
-                <li>安全加密盘初版</li>
-            </ul>
-            <a href="downloads/installer-1.0.0-Snapshot-2.jar" class="btn-download secondary" download>下载 Snapshot-2</a>
-        </div>
-
-        <!-- Snapshot 1 -->
-        <div class="version-card">
-            <div class="badge badge-snapshot">快照版</div>
-            <h3>v1.0-Snapshot-1</h3>
-            <p class="version-desc">初版快照，基础框架奠定。</p>
-            <ul class="version-features">
-                <li>基础框架与UI</li>
-                <li>图片浏览</li>
-                <li>软件下载</li>
-                <li>多语言设置系统</li>
-            </ul>
-            <a href="downloads/installer-1.0.0-Snapshot-1.jar" class="btn-download secondary" download>下载 Snapshot-1</a>
-        </div>
+<div class="title">
+    <div class="main-title">
+        <img src="logo.png" alt="Description"><h1>Fire工具箱</h1>
 
     </div>
+    <h2>一个无广告，围绕JDK写的工具箱</h2>
+    <p>没有JDK？，<a href="https://www.oracle.com/cn/java/technologies/downloads/">下载JDK</a></p>
+    <hr>
+</div>
 
-    <!-- 备用下载地址 -->
-    <div class="backup-section">
-        <h3>☁️ 备用下载地址（蓝奏云）</h3>
-        <p>如果上方 GitHub 直链下载速度慢或无法访问，请使用备用地址。<br>提取密码：<span class="pwd-code" title="点击复制" onclick="navigator.clipboard.writeText('4grq'); alert('密码已复制：4grq');">4grq</span></p>
-        <a href="https://wwavo.lanzouq.com/b01bjv0mpg" target="_blank" class="btn-backup">前往蓝奏云下载</a>
+<div class="home">
+    <div class="download-faster">
+        <button id="DownloadFaster" onclick="window.location.href='download.html'"> <b>立即下载</b><br>立即下载能直接下载到最新版本（推荐）</button>
     </div>
-</section>
+    <h3>所有版本</h3>
+    <h4>v1.0 | 开放</h4>
+    <h4>v1.0-beta-1 | 开放</h4>
+    <h4>v1.0-Snapshot-2 | 开放</h4>
+    <h4>v1.0-Snapshot-1 | 开放</h4>
 
-<footer>
-    <p>&copy; 2023 Fire ToolBox. All Rights Reserved.</p>
-    <p>Powered by FireToolBox Team</p>
-</footer>
+    <h3>下载安装包</h3>
+    <b>镜像1</b>
+    <p>正式版</p>
+    <button class="download"><a href="downloads/1/installer-1.0.0.jar">1.0安装包</a></button><br>
+    <p>快照版</p>
 
+    <button class="download"><a href="downloads/1/installer-1.0.0-Snapshot-2.jar">1.0-Snapshot-2安装包</a></button><br>
+    <button class="download"><a href="downloads/1/installer-1.0.0-Snapshot-1.jar">1.0-Snapshot-1安装包</a></button><br>
+    <p>内测版</p>
+    <button class="download"><a href="downloads/1/installer-1.0.0-beta-1.jar">1.0-beta-1安装包</a></button><br>
+    <div class="beiyong">
+        <b>镜像2</b>
+        <p>密码<b>ftb1</b></p>
+        <a href="https://wwavo.lanzouq.com/b01bjv0mpg">蓝奏云网址，请先知道密码</a><br>
+    </div>
+    <div class="fds">
+        <b>镜像3</b> <br>
+
+        <a href="https://fireloader600.github.io/fds/">获取1.x版本安装包</a><br>
+    </div>
+
+    <h3>图片介绍</h3>
+    <img src="images/001.png"><br><br>
+    <img src="images/002.png"><br><br>
+    <img src="images/003.png"><br><br>
+    <img src="images/004.png"><br><br>
+    <img src="images/005.png"><br><br>
+
+</div>
+<div class="end">
+    <p>注意：这个工具箱仅供学习使用，请勿使用到非法地方！</p>
+    <p>注意：本网站使用了MIT许可证，详细信息请看<a href="https://github.com/Fireloader600/ftb?tab=MIT-1-ov-file">Github许可证</a></p>
+    <h3>你问我答</h3>
+    <b>Q1：打开工具箱提示找不到javaw怎么办？</b><br><p>解答：请安装JDK，推荐OpenJDK-21</p>
+    <b>Q2：java提示找不到文件或没有主类怎么办</b><br><p>解答：请重新安装，如果还是没解决建议换一个jdk</p>
+    <b>Q3：我可以改变工具箱发布到互联网吗？</b><br><p>解答：可以，不过应用名不能写Fire工具箱等字样，如被发现，后果<b>自负</b></p>
+    <b>Q4：怎么卸载工具箱</b><br><p>解答：先运行工具箱，然后按Ctrl+Shift+Esc打开任务管理器，选择Fire工具箱进程，右键他，选择打开文件所在位置，然后删除所有就可以了</p>
+    <h3>感谢你的使用😊</h3>
+</div>
+
+<script src="Mp.interaction"></script>
 </body>
+
 </html>

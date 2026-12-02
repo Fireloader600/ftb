@@ -1,0 +1,5 @@
+function ClickButton(id,http){
+    document.getElementById(id).addEventListener("click", function() {
+        window.location.href = http; //web
+    });
+}
