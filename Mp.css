@@ -5,12 +5,26 @@ body {
 }
 
 .title {
-    a:link {color: #ffffff;}      /* 未访问链接*/
-    a:visited {color: #ffffff;}  /* 已访问链接 */
-    a:hover {color: #002aff;}  /* 鼠标移动到链接上 */
-    a:active {color: #001688;}  /* 鼠标点击时 */
+    a:link {color: #ffffff;}
+    a:visited {color: #ffffff;}
+    a:hover {color: #002aff;}
+    a:active {color: #001688;}
     p {
         color: #ffffff;
+    }
+
+
+}
+
+.sub-title {
+    p {
+        font-size: 20px;
+    }
+}
+
+.main-title {
+    p {
+        font-size: 40px;
     }
 }
 
@@ -30,15 +44,15 @@ body {
         }
     }
     button:hover {
-        background-color: #c88c00; /* Green */
+        background-color: #c88c00;
         color: white;
     }
 }
 
 .home {
-    a:link {color: #ffffff;}      /* 未访问链接*/
-    a:visited {color: #ffffff;}  /* 已访问链接 */
-    a:hover {color: #002aff;}  /* 鼠标移动到链接上 */
+    a:link {color: #ffffff;}
+    a:visited {color: #ffffff;}
+    a:hover {color: #002aff;}
     a:active {color: #001688;}
     text-align: center;
     .VersionList {
@@ -47,12 +61,12 @@ body {
         }
     }
     img {
-        width: 1500px; /* 固定宽度 */
-        height: auto; /* 高度自动按比例调整 */
+        width: 1500px;
+        height: auto;
     }
 
     .download {
-        background-color: #ffae00; /* Green */
+        background-color: #ffae00;
         border: 2px solid #000000;
         color: white;
         padding: 15px 32px;
@@ -68,8 +82,8 @@ body {
 }
 
 .end {
-    a:link {color: #ffffff;}      /* 未访问链接*/
-    a:visited {color: #ffffff;}  /* 已访问链接 */
-    a:hover {color: #002aff;}  /* 鼠标移动到链接上 */
+    a:link {color: #ffffff;}
+    a:visited {color: #ffffff;}
+    a:hover {color: #002aff;}
     a:active {color: #001688;}
 }
